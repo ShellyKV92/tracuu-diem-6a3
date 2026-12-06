@@ -65,9 +65,12 @@
   .block-label::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--rose),var(--blue));}
   
   .scores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+  .scores.eight{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.scores.eight{grid-template-columns:repeat(2,1fr);}}
   .score{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--sc);border-radius:12px;padding:16px 18px 14px;box-shadow:0 3px 10px rgba(31,106,168,.06);}
   .score.van{--sc:#c05080;}.score.toan{--sc:#2f7ab5;}.score.anh{--sc:#7a63c9;}
   .score.tin{--sc:#0ea5e9;}.score.ls{--sc:#f59e0b;}.score.khtn{--sc:#10b981;}
+  .score.gdcd{--sc:#e11d48;}.score.cn{--sc:#0f766e;}
   .score .lbl{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
   .score .val{font-size:34px;font-weight:800;color:var(--sc);line-height:1.05;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
   @media(max-width:640px){.scores{grid-template-columns:repeat(2,1fr);gap:10px;}.score{padding:12px 10px;}.score .val{font-size:26px;}.score .lbl{font-size:10.5px;}}
@@ -161,7 +164,31 @@
     </section>
 
     <section class="card">
-      <div class="frame-head"><span class="num">01</span><h2>Điểm khảo sát tháng 10</h2><span class="sub">3 môn · Xếp hạng toàn khối</span></div>
+      <div class="frame-head"><span class="num">01</span><h2>Điểm khảo sát tháng 11</h2><span class="sub">3 môn · Xếp hạng lớp & toàn khối</span></div>
+      <div class="inner">
+        <div class="scores">
+          <div class="score van"><div class="lbl">Ngữ văn</div><div class="val" id="t11Van">—</div></div>
+          <div class="score toan"><div class="lbl">Toán</div><div class="val" id="t11Toan">—</div></div>
+          <div class="score anh"><div class="lbl">Tiếng Anh</div><div class="val" id="t11Anh">—</div></div>
+        </div>
+        <div class="block-label">Xếp hạng khảo sát tháng 11</div>
+        <div class="ranks">
+          <div class="rank hot"><span class="rk-lbl">Tổng điểm<br>toàn khối</span><span class="rk-val" id="t11TongKhoi">—</span></div>
+          <div class="rank hot"><span class="rk-lbl">Tổng điểm<br>trong lớp</span><span class="rk-val" id="t11TongLop">—</span></div>
+          <div class="rank"><span class="rk-lbl">Ngữ văn<br>toàn khối</span><span class="rk-val" id="t11VanKhoi">—</span></div>
+          <div class="rank"><span class="rk-lbl">Ngữ văn<br>trong lớp</span><span class="rk-val" id="t11VanLop">—</span></div>
+          <div class="rank"><span class="rk-lbl">Toán<br>toàn khối</span><span class="rk-val" id="t11ToanKhoi">—</span></div>
+          <div class="rank"><span class="rk-lbl">Toán<br>trong lớp</span><span class="rk-val" id="t11ToanLop">—</span></div>
+          <div class="rank"><span class="rk-lbl">Tiếng Anh<br>toàn khối</span><span class="rk-val" id="t11AnhKhoi">—</span></div>
+          <div class="rank"><span class="rk-lbl">Tiếng Anh<br>trong lớp</span><span class="rk-val" id="t11AnhLop">—</span></div>
+        </div>
+        <div class="gk1-meta" id="t11TongMeta"></div>
+        <div class="gk1-note"><b>Lưu ý:</b> Điểm Khảo sát môn Ngữ Văn sẽ được trả vào tuần tới, điểm số và thứ hạng có thể thay đổi.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="frame-head"><span class="num">02</span><h2>Điểm khảo sát tháng 10</h2><span class="sub">3 môn · Xếp hạng toàn khối</span></div>
       <div class="inner">
         <div class="scores">
           <div class="score van"><div class="lbl">Ngữ văn</div><div class="val" id="sVan">—</div></div>
@@ -179,13 +206,13 @@
     </section>
 
     <section class="card">
-      <div class="frame-head"><span class="num">02</span><h2>Điểm kiểm tra giữa học kì I</h2><span class="sub">6 môn học</span></div>
+      <div class="frame-head"><span class="num">03</span><h2>Điểm kiểm tra giữa học kì I</h2><span class="sub">8 môn học</span></div>
       <div class="inner"><div class="gk1-box" id="gk1"></div></div>
     </section>
 
     <section class="card errors">
       <div class="frame-head">
-        <span class="num rose">03</span>
+        <span class="num rose">04</span>
         <h2>Nhận xét bài làm môn Toán</h2>
         <span class="sub">Khảo sát tháng 10 & Giữa HKI</span>
       </div>
@@ -304,7 +331,6 @@ const HS = [
   {ten:"Trần Thảo Anh",lop:"6A3",ns:"2015-05-23",mk:"T6M5D9",van:6.50,toan:4.75,anh:3.00,tongKhoi:345,tongLop:41,toanKhoi:345,toanLop:43}
 ];
 
-// ĐÃ CẬP NHẬT ĐIỂM VÀ THỨ HẠNG MÔN TIẾNG ANH THEO FILE EXCEL MỚI
 const DIEM_GK1 = {
   "Nguyễn Như Phúc An":{van:7.5, toan:9.25, anh:7.75, tin:8.75, ls:9.5, khtn:9.5, hangToan:10, hangAnh:28},
   "Phạm Đặng Thảo An":{van:8.5, toan:8, anh:7.75, tin:8.75, ls:8, khtn:9.5, hangToan:31, hangAnh:28},
@@ -349,6 +375,98 @@ const DIEM_GK1 = {
   "Nguyễn Khả Huy Tuấn":{van:7, toan:9.25, anh:8.75, tin:9.75, ls:9, khtn:9.5, hangToan:10, hangAnh:5},
   "Nguyễn Gia Vinh":{van:8.3, toan:9.75, anh:8.5, tin:9.25, ls:9.5, khtn:9.5, hangToan:1, hangAnh:10},
   "Lương Ngọc Yến":{van:8.3, toan:9, anh:8.75, tin:9.5, ls:9, khtn:9.5, hangToan:14, hangAnh:5}
+};
+
+const DIEM_GDCD_CN = {
+  "Nguyễn Như Phúc An":{gdcd:9.2, cn:10},
+  "Phạm Đặng Thảo An":{gdcd:9.3, cn:10},
+  "Đoàn Bảo Anh":{gdcd:10, cn:10},
+  "Đỗ Hương Anh":{gdcd:9.5, cn:9.5},
+  "Hồ Bảo Anh":{gdcd:9.8, cn:9},
+  "Nguyễn Minh Anh":{gdcd:9, cn:9.5},
+  "Phạm Đức Hoàng Anh":{gdcd:8.3, cn:8.5},
+  "Tào Hồng Anh":{gdcd:9.6, cn:9.5},
+  "Trần Ngọc Anh":{gdcd:9.3, cn:10},
+  "Trần Thảo Anh":{gdcd:8.6, cn:9.5},
+  "Hà Gia Bảo":{gdcd:8.8, cn:10},
+  "Nguyễn Thái Bảo":{gdcd:8.8, cn:8.5},
+  "Trần Minh Châu":{gdcd:9.8, cn:10},
+  "Đào Ngọc Quỳnh Chi":{gdcd:9.2, cn:9},
+  "Lê Khánh Chi":{gdcd:9.3, cn:9.5},
+  "Lê Huy Dũng":{gdcd:8, cn:9},
+  "Đào Minh Đại":{gdcd:7.3, cn:9},
+  "Nguyễn Thị Phương Hà":{gdcd:9.6, cn:9.5},
+  "Lê Ngọc Hân":{gdcd:9.1, cn:9.5},
+  "Nguyễn Quang Hưng":{gdcd:8.8, cn:8.5},
+  "Bùi Nguyên Khánh":{gdcd:7.8, cn:9},
+  "Đào Gia Khánh":{gdcd:7.3, cn:8.5},
+  "Hán Nhật Khánh":{gdcd:8.6, cn:9.5},
+  "Vũ Ngọc Đăng Khoa":{gdcd:9.3, cn:9.5},
+  "Đặng Tuấn Kiệt":{gdcd:9.2, cn:9.5},
+  "Hà Nguyệt Minh":{gdcd:10, cn:10},
+  "Hoàng Hiểu Minh":{gdcd:8.3, cn:8},
+  "Nguyễn Đức Minh":{gdcd:9.3, cn:9},
+  "Nguyễn Tiến Minh":{gdcd:6.3, cn:6.5},
+  "Trần Quang Minh":{gdcd:8.3, cn:10},
+  "Nguyễn Đức Nam":{gdcd:8.3, cn:9},
+  "Nguyễn Nhật Nam":{gdcd:8, cn:9.5},
+  "Chu Bảo Ngọc":{gdcd:10, cn:9.5},
+  "Nguyễn Võ Minh Nhật":{gdcd:7.6, cn:9},
+  "Nguyễn Phương Oanh":{gdcd:10, cn:9.5},
+  "Trịnh Thu Phương":{gdcd:9.3, cn:9.5},
+  "Nguyễn Minh Quân":{gdcd:7.8, cn:7.5},
+  "Cao Thanh Sơn":{gdcd:9, cn:10},
+  "Nguyễn Minh Sơn":{gdcd:9.2, cn:8.5},
+  "Tường Thái Sơn":{gdcd:8.8, cn:9.5},
+  "Nguyễn Khả Huy Tuấn":{gdcd:8.5, cn:9},
+  "Nguyễn Gia Vinh":{gdcd:9, cn:10},
+  "Lương Ngọc Yến":{gdcd:9.8, cn:9.5}
+};
+
+const DIEM_T11 = {
+  "Lương Ngọc Yến":{van:8.25,toan:8.5,anh:7.8,vanLop:3,vanKhoi:9,toanLop:9,toanKhoi:87,anhLop:2,anhKhoi:43,tong:24.55,tongLop:1,tongKhoi:9},
+  "Hà Nguyệt Minh":{van:7.75,toan:9,anh:7.4,vanLop:6,vanKhoi:26,toanLop:3,toanKhoi:36,anhLop:5,anhKhoi:65,tong:24.15,tongLop:2,tongKhoi:16},
+  "Tào Hồng Anh":{van:8.75,toan:8.5,anh:6.8,vanLop:1,vanKhoi:2,toanLop:9,toanKhoi:87,anhLop:16,anhKhoi:113,tong:24.05,tongLop:3,tongKhoi:18},
+  "Nguyễn Thị Phương Hà":{van:7.25,toan:9.5,anh:7,vanLop:13,vanKhoi:58,toanLop:1,toanKhoi:4,anhLop:11,anhKhoi:91,tong:23.75,tongLop:4,tongKhoi:27},
+  "Lê Ngọc Hân":{van:6.25,toan:8.5,anh:8.8,vanLop:25,vanKhoi:190,toanLop:9,toanKhoi:87,anhLop:1,anhKhoi:14,tong:23.55,tongLop:5,tongKhoi:32},
+  "Đoàn Bảo Anh":{van:7.75,toan:8.5,anh:7.2,vanLop:6,vanKhoi:26,toanLop:9,toanKhoi:87,anhLop:7,anhKhoi:77,tong:23.45,tongLop:6,tongKhoi:37},
+  "Trần Ngọc Anh":{van:8.75,toan:8.25,anh:6.4,vanLop:1,vanKhoi:2,toanLop:18,toanKhoi:121,anhLop:20,anhKhoi:144,tong:23.4,tongLop:7,tongKhoi:39},
+  "Lê Khánh Chi":{van:7.75,toan:8.75,anh:6.8,vanLop:6,vanKhoi:26,toanLop:6,toanKhoi:60,anhLop:16,anhKhoi:113,tong:23.3,tongLop:8,tongKhoi:45},
+  "Đào Ngọc Quỳnh Chi":{van:8.25,toan:7.75,anh:7.2,vanLop:3,vanKhoi:9,toanLop:28,toanKhoi:177,anhLop:7,anhKhoi:77,tong:23.2,tongLop:9,tongKhoi:50},
+  "Chu Bảo Ngọc":{van:7.75,toan:8.25,anh:7,vanLop:6,vanKhoi:26,toanLop:18,toanKhoi:121,anhLop:11,anhKhoi:91,tong:23,tongLop:10,tongKhoi:56},
+  "Tường Thái Sơn":{van:7.25,toan:8,anh:7.6,vanLop:13,vanKhoi:58,toanLop:22,toanKhoi:140,anhLop:3,anhKhoi:53,tong:22.85,tongLop:11,tongKhoi:63},
+  "Đào Minh Đại":{van:6.75,toan:8.5,anh:7.4,vanLop:20,vanKhoi:120,toanLop:9,toanKhoi:87,anhLop:5,anhKhoi:65,tong:22.65,tongLop:12,tongKhoi:66},
+  "Nguyễn Khả Huy Tuấn":{van:7,toan:8.75,anh:6.8,vanLop:17,vanKhoi:83,toanLop:6,toanKhoi:60,anhLop:16,anhKhoi:113,tong:22.55,tongLop:13,tongKhoi:69},
+  "Nguyễn Gia Vinh":{van:6.5,toan:9.25,anh:6.4,vanLop:23,vanKhoi:154,toanLop:2,toanKhoi:19,anhLop:20,anhKhoi:144,tong:22.15,tongLop:14,tongKhoi:85},
+  "Nguyễn Võ Minh Nhật":{van:6.5,toan:8.5,anh:7,vanLop:23,vanKhoi:154,toanLop:9,toanKhoi:87,anhLop:11,anhKhoi:91,tong:22,tongLop:15,tongKhoi:88},
+  "Vũ Ngọc Đăng Khoa":{van:7.75,toan:8.5,anh:5.6,vanLop:6,vanKhoi:26,toanLop:9,toanKhoi:87,anhLop:35,anhKhoi:183,tong:21.85,tongLop:16,tongKhoi:93},
+  "Trần Minh Châu":{van:7.5,toan:7,anh:7.2,vanLop:11,vanKhoi:43,toanLop:34,toanKhoi:236,anhLop:7,anhKhoi:77,tong:21.7,tongLop:17,tongKhoi:100},
+  "Nguyễn Phương Oanh":{van:7.25,toan:8.25,anh:6,vanLop:13,vanKhoi:58,toanLop:18,toanKhoi:121,anhLop:30,anhKhoi:166,tong:21.5,tongLop:18,tongKhoi:107},
+  "Nguyễn Đức Minh":{van:6.25,toan:8.25,anh:7,vanLop:25,vanKhoi:190,toanLop:18,toanKhoi:121,anhLop:11,anhKhoi:91,tong:21.5,tongLop:18,tongKhoi:107},
+  "Cao Thanh Sơn":{van:7,toan:9,anh:5.2,vanLop:17,vanKhoi:83,toanLop:3,toanKhoi:36,anhLop:37,anhKhoi:205,tong:21.2,tongLop:20,tongKhoi:117},
+  "Đỗ Hương Anh":{van:5.75,toan:9,anh:6.4,vanLop:32,vanKhoi:260,toanLop:3,toanKhoi:36,anhLop:20,anhKhoi:144,tong:21.15,tongLop:21,tongKhoi:119},
+  "Hà Gia Bảo":{van:6.25,toan:8.5,anh:6.2,vanLop:25,vanKhoi:190,toanLop:9,toanKhoi:87,anhLop:26,anhKhoi:156,tong:20.95,tongLop:22,tongKhoi:128},
+  "Nguyễn Như Phúc An":{van:6.25,toan:8.5,anh:6.2,vanLop:25,vanKhoi:190,toanLop:9,toanKhoi:87,anhLop:26,anhKhoi:156,tong:20.95,tongLop:22,tongKhoi:128},
+  "Lê Huy Dũng":{van:6.75,toan:6.5,anh:7.6,vanLop:20,vanKhoi:120,toanLop:37,toanKhoi:268,anhLop:3,anhKhoi:53,tong:20.85,tongLop:24,tongKhoi:130},
+  "Hồ Bảo Anh":{van:7,toan:7.75,anh:6,vanLop:17,vanKhoi:83,toanLop:28,toanKhoi:177,anhLop:30,anhKhoi:166,tong:20.75,tongLop:25,tongKhoi:132},
+  "Nguyễn Nhật Nam":{van:6.75,toan:8,anh:6,vanLop:20,vanKhoi:120,toanLop:22,toanKhoi:140,anhLop:30,anhKhoi:166,tong:20.75,tongLop:25,tongKhoi:132},
+  "Nguyễn Quang Hưng":{van:5.5,toan:8.75,anh:6.4,vanLop:36,vanKhoi:290,toanLop:6,toanKhoi:60,anhLop:20,anhKhoi:144,tong:20.65,tongLop:27,tongKhoi:135},
+  "Nguyễn Minh Anh":{van:8,toan:6.5,anh:6,vanLop:5,vanKhoi:14,toanLop:37,toanKhoi:268,anhLop:30,anhKhoi:166,tong:20.5,tongLop:28,tongKhoi:140},
+  "Nguyễn Minh Sơn":{van:7.25,toan:6,anh:7.2,vanLop:13,vanKhoi:58,toanLop:41,toanKhoi:296,anhLop:7,anhKhoi:77,tong:20.45,tongLop:29,tongKhoi:141},
+  "Trần Quang Minh":{van:6,toan:8,anh:6,vanLop:31,vanKhoi:225,toanLop:22,toanKhoi:140,anhLop:30,anhKhoi:166,tong:20,tongLop:30,tongKhoi:153},
+  "Nguyễn Đức Nam":{van:5.75,toan:7.5,anh:6.4,vanLop:32,vanKhoi:260,toanLop:31,toanKhoi:199,anhLop:20,anhKhoi:144,tong:19.65,tongLop:31,tongKhoi:166},
+  "Phạm Đặng Thảo An":{van:7.5,toan:6.75,anh:5.2,vanLop:11,vanKhoi:43,toanLop:36,toanKhoi:249,anhLop:37,anhKhoi:205,tong:19.45,tongLop:32,tongKhoi:173},
+  "Hoàng Hiểu Minh":{van:4.25,toan:8,anh:6.8,vanLop:40,vanKhoi:359,toanLop:22,toanKhoi:140,anhLop:16,anhKhoi:113,tong:19.05,tongLop:33,tongKhoi:181},
+  "Nguyễn Minh Quân":{van:6.25,toan:7.75,anh:5,vanLop:25,vanKhoi:190,toanLop:28,toanKhoi:177,anhLop:40,anhKhoi:211,tong:19,tongLop:34,tongKhoi:183},
+  "Đặng Tuấn Kiệt":{van:5.75,toan:7,anh:6.2,vanLop:32,vanKhoi:260,toanLop:34,toanKhoi:236,anhLop:26,anhKhoi:156,tong:18.95,tongLop:35,tongKhoi:184},
+  "Nguyễn Thái Bảo":{van:5.25,toan:7.25,anh:6.2,vanLop:37,vanKhoi:317,toanLop:33,toanKhoi:218,anhLop:26,anhKhoi:156,tong:18.7,tongLop:36,tongKhoi:189},
+  "Hán Nhật Khánh":{van:5.25,toan:7.5,anh:5.4,vanLop:37,vanKhoi:317,toanLop:31,toanKhoi:199,anhLop:36,anhKhoi:195,tong:18.15,tongLop:37,tongKhoi:201},
+  "Nguyễn Tiến Minh":{van:2.25,toan:8,anh:7,vanLop:42,vanKhoi:375,toanLop:22,toanKhoi:140,anhLop:11,anhKhoi:91,tong:17.25,tongLop:38,tongKhoi:214},
+  "Trịnh Thu Phương":{van:5,toan:6.5,anh:5,vanLop:39,vanKhoi:333,toanLop:37,toanKhoi:268,anhLop:40,anhKhoi:211,tong:16.5,tongLop:39,tongKhoi:222},
+  "Bùi Nguyên Khánh":{van:3,toan:8,anh:5,vanLop:41,vanKhoi:371,toanLop:22,toanKhoi:140,anhLop:40,anhKhoi:211,tong:16,tongLop:40,tongKhoi:225},
+  "Trần Thảo Anh":{van:6.25,toan:4.75,anh:5,vanLop:25,vanKhoi:190,toanLop:42,toanKhoi:341,anhLop:40,anhKhoi:211,tong:16,tongLop:40,tongKhoi:225},
+  "Phạm Đức Hoàng Anh":{van:5.75,toan:4,anh:5.2,vanLop:32,vanKhoi:260,toanLop:43,toanKhoi:355,anhLop:37,anhKhoi:205,tong:14.95,tongLop:42,tongKhoi:240},
+  "Đào Gia Khánh":{van:2,toan:6.25,anh:6.4,vanLop:43,vanKhoi:376,toanLop:40,toanKhoi:283,anhLop:20,anhKhoi:144,tong:14.65,tongLop:43,tongKhoi:243}
 };
 
 const NHAN_XET_THANG10 = {
@@ -434,8 +552,8 @@ function renderStudentFolder(hs){
 
 function getRankVan(scoreVan) {
   const scores = Object.values(DIEM_GK1).map(s => s.van).filter(v => v !== undefined && v !== null && v !== '');
-  const uniqueSorted = [...new Set(scores)].sort((a, b) => b - a);
-  return uniqueSorted.indexOf(scoreVan) + 1;
+  const sortedScores = [...scores].sort((a, b) => b - a);
+  return sortedScores.indexOf(scoreVan) + 1;
 }
 
 function traCuu(){
@@ -481,6 +599,24 @@ function hienThi(hs){
   $('rToanKhoi').textContent = hs.toanKhoi + '/' + TONG_KHOI;
   $('rToanLop').textContent = hs.toanLop + '/' + SI_SO_LOP;
 
+  const t11 = DIEM_T11[hs.ten];
+  if (t11){
+    $('t11Van').textContent = fmt(t11.van);
+    $('t11Toan').textContent = fmt(t11.toan);
+    $('t11Anh').textContent = fmt(t11.anh);
+    $('t11TongKhoi').textContent = t11.tongKhoi + '/' + TONG_KHOI;
+    $('t11TongLop').textContent = t11.tongLop + '/' + SI_SO_LOP;
+    $('t11VanKhoi').textContent = t11.vanKhoi + '/' + TONG_KHOI;
+    $('t11VanLop').textContent = t11.vanLop + '/' + SI_SO_LOP;
+    $('t11ToanKhoi').textContent = t11.toanKhoi + '/' + TONG_KHOI;
+    $('t11ToanLop').textContent = t11.toanLop + '/' + SI_SO_LOP;
+    $('t11AnhKhoi').textContent = t11.anhKhoi + '/' + TONG_KHOI;
+    $('t11AnhLop').textContent = t11.anhLop + '/' + SI_SO_LOP;
+    $('t11TongMeta').innerHTML = `Tổng điểm 3 môn: <b>${fmt(t11.tong)}</b>`;
+  } else {
+    $('t11TongMeta').innerHTML = '';
+  }
+
   const gk = DIEM_GK1[hs.ten], gkBox = $('gk1');
   if (gk){
     const van = gk.van !== undefined ? gk.van : null;
@@ -489,8 +625,10 @@ function hienThi(hs){
     const tin = gk.tin !== undefined ? gk.tin : null;
     const ls = gk.ls !== undefined ? gk.ls : null;
     const khtn = gk.khtn !== undefined ? gk.khtn : null;
-    
-    // Lấy thứ hạng Văn tự động tính, Toán và Anh lấy từ dữ liệu cứng
+    const extra = DIEM_GDCD_CN[hs.ten] || {};
+    const gdcd = extra.gdcd !== undefined ? extra.gdcd : null;
+    const cn = extra.cn !== undefined ? extra.cn : null;
+
     const rankVan = gk.van !== undefined ? getRankVan(gk.van) : '';
     const rankToan = gk.hangToan !== undefined ? gk.hangToan : '';
     const rankAnh = gk.hangAnh !== undefined ? gk.hangAnh : '';
@@ -502,13 +640,15 @@ function hienThi(hs){
     const rankLine = rankParts.join(' · ');
 
     gkBox.innerHTML = `
-      <div class="scores">
+      <div class="scores eight">
         <div class="score van"><div class="lbl">Ngữ văn</div><div class="val">${van === null ? '—' : fmt(van)}</div></div>
         <div class="score toan"><div class="lbl">Toán</div><div class="val">${toan === null ? '—' : fmt(toan)}</div></div>
         <div class="score anh"><div class="lbl">Tiếng Anh</div><div class="val">${anh === null ? '—' : fmt(anh)}</div></div>
         <div class="score tin"><div class="lbl">Tin học</div><div class="val">${tin === null ? '—' : fmt(tin)}</div></div>
         <div class="score ls"><div class="lbl">Lịch sử & Địa lý</div><div class="val">${ls === null ? '—' : fmt(ls)}</div></div>
         <div class="score khtn"><div class="lbl">KHTN</div><div class="val">${khtn === null ? '—' : fmt(khtn)}</div></div>
+        <div class="score gdcd"><div class="lbl">GDCD</div><div class="val">${gdcd === null ? '—' : fmt(gdcd)}</div></div>
+        <div class="score cn"><div class="lbl">Công nghệ</div><div class="val">${cn === null ? '—' : fmt(cn)}</div></div>
       </div>
       ${rankLine ? `<div class="gk1-meta">${rankLine}</div>` : ''}
     `;
@@ -540,7 +680,6 @@ $('btnLai').addEventListener('click', ()=>{
   setTimeout(()=>$('ten').focus(),300);
 });
 
-/* Toggle hiện/ẩn mật khẩu */
 $('toggleMk').addEventListener('click', ()=>{
   const inp = $('mk');
   const icon = $('eyeIcon');
